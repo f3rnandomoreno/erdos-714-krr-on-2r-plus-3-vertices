@@ -1,0 +1,46 @@
+r=2 n=7 graphs=5
+  f=6 t=1 components=[6] mu=7 giant leaves=0 branch_degrees=444444 : 1   e.g. E]~o
+  f=7 t=0 components=[7] mu=6 giant leaves=0 branch_degrees=4443333 : 2   e.g. FEnf_
+  f=7 t=0 components=[7] mu=6 giant leaves=0 branch_degrees=444433 : 1   e.g. FEndg
+  f=7 t=0 components=[7] mu=6 giant leaves=0 branch_degrees=44444 : 1   e.g. FEzeW
+r=3 n=9 graphs=3
+  f=8 t=1 components=[8] mu=5 giant leaves=0 branch_degrees=33333333 : 2   e.g. G?zTb_
+  f=9 t=0 components=[9] mu=4 no-giant leaves=0 branch_degrees=333333 : 1   e.g. HCOf@pS
+r=4 n=11 graphs=23
+  f=9 t=2 components=[9] mu=6 giant leaves=0 branch_degrees=433333333 : 2   e.g. H?be`pw
+  f=9 t=2 components=[9] mu=6 giant leaves=0 branch_degrees=44333333 : 1   e.g. H?qbF_]
+  f=10 t=1 components=[10] mu=5 giant leaves=0 branch_degrees=33333333 : 9   e.g. I?BDdPW[?
+  f=10 t=1 components=[10] mu=5 giant leaves=1 branch_degrees=33333333 : 3   e.g. I?AFE_s]?
+  f=10 t=1 components=[10] mu=5 giant leaves=2 branch_degrees=33333333 : 1   e.g. I?BDBBoBo
+  f=11 t=0 components=[11] mu=4 no-giant leaves=0 branch_degrees=333333 : 4   e.g. J?AB?rOi?M?
+  f=11 t=0 components=[11] mu=4 no-giant leaves=1 branch_degrees=333333 : 2   e.g. J?AB?rOLDA?
+  f=11 t=0 components=[11] mu=4 no-giant leaves=2 branch_degrees=333333 : 1   e.g. J?AB?qQTEA?
+r=5 n=13 graphs=22
+  f=10 t=3 components=[10] mu=6 giant leaves=0 branch_degrees=3333333333 : 5   e.g. I?Bcu`gM?
+  f=11 t=2 components=[11] mu=5 giant leaves=0 branch_degrees=33333333 : 9   e.g. J?ABE`KMDO?
+  f=11 t=2 components=[11] mu=5 giant leaves=1 branch_degrees=33333333 : 1   e.g. J??E@egUBW?
+  f=12 t=1 components=[12] mu=4 no-giant leaves=0 branch_degrees=333333 : 3   e.g. K??E@_KiAoK_
+  f=12 t=1 components=[12] mu=4 no-giant leaves=1 branch_degrees=333333 : 2   e.g. K??E@_KiAoKC
+  f=12 t=1 components=[12] mu=4 no-giant leaves=2 branch_degrees=333333 : 1   e.g. K??E@_KIcoSC
+  f=12 t=1 components=[12] mu=4 no-giant leaves=3 branch_degrees=333333 : 1   e.g. K?AA@BOX?[SO
+r=6 n=15 graphs=5
+  f=12 t=3 components=[12] mu=5 giant leaves=0 branch_degrees=33333333 : 5   e.g. K??E@agXAoQ_
+r=7 n=17 graphs=645
+  f=12 t=5 components=[12] mu=7 giant leaves=0 branch_degrees=333333333333 : 18   e.g. K??FEagT@WB_
+  f=13 t=4 components=[13] mu=6 giant leaves=0 branch_degrees=3333333333 : 98   e.g. L??CB@Ws@g@oI_
+  f=13 t=4 components=[13] mu=6 giant leaves=0 branch_degrees=433333333 : 73   e.g. L???EAob@SL?T_
+  f=13 t=4 components=[13] mu=6 giant leaves=0 branch_degrees=44333333 : 19   e.g. L???CB_eAgIWJ_
+  f=13 t=4 components=[13] mu=6 giant leaves=1 branch_degrees=3333333333 : 46   e.g. L???EAoqBGB_Do
+  f=13 t=4 components=[13] mu=6 giant leaves=1 branch_degrees=433333333 : 27   e.g. L???CB_eAgIWJO
+  f=13 t=4 components=[13] mu=6 giant leaves=1 branch_degrees=44333333 : 3   e.g. L???CB_eAgIWIa
+  f=13 t=4 components=[13] mu=6 giant leaves=2 branch_degrees=3333333333 : 3   e.g. L???E?oiAoEgog
+  f=13 t=4 components=[13] mu=6 giant leaves=2 branch_degrees=433333333 : 2   e.g. L???EAob@QDODP
+  f=14 t=3 components=[14] mu=5 giant leaves=0 branch_degrees=33333333 : 109   e.g. M???EA_EAKM?J?_c?
+  f=14 t=3 components=[14] mu=5 giant leaves=1 branch_degrees=33333333 : 135   e.g. M???C@?kEOD_DGPo?
+  f=14 t=3 components=[14] mu=5 giant leaves=2 branch_degrees=33333333 : 72   e.g. M????B?KDOI_U_hO?
+  f=14 t=3 components=[14] mu=5 giant leaves=3 branch_degrees=33333333 : 14   e.g. M???C@?gE_HAN?Eo?
+  f=15 t=2 components=[15] mu=4 no-giant leaves=0 branch_degrees=333333 : 5   e.g. N??????w?w?[c_QOCc?
+  f=15 t=2 components=[15] mu=4 no-giant leaves=1 branch_degrees=333333 : 6   e.g. N???C@?g@_X?@oF?GP?
+  f=15 t=2 components=[15] mu=4 no-giant leaves=2 branch_degrees=333333 : 8   e.g. N????A?OD_L?BGDCBW?
+  f=15 t=2 components=[15] mu=4 no-giant leaves=3 branch_degrees=333333 : 6   e.g. N????A?OD_P_Y?DCBW?
+  f=15 t=2 components=[15] mu=4 no-giant leaves=4 branch_degrees=333333 : 1   e.g. N????A?OD_P_Y?T?BW?

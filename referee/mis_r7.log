@@ -1,0 +1,10 @@
+r=7 e=17
+r=7 n=17 total=50411413 validos=0
+real 29,25
+user 43,52
+sys 0,42
+r=7 e=18
+r=7 n=17 total=217511951 validos=645
+real 111,52
+user 172,24
+sys 1,73

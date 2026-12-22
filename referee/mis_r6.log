@@ -1,0 +1,10 @@
+r=6 e=15
+r=6 n=15 total=2632420 validos=0
+real 1,40
+user 1,93
+sys 0,02
+r=6 e=16
+r=6 n=15 total=10176660 validos=5
+real 4,85
+user 7,20
+sys 0,07

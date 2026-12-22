@@ -1,0 +1,8 @@
+r=2 n=7 e=11 graphs=148 valid=0
+r=2 n=7 e=12 graphs=131 valid=5
+r=3 n=9 e=11 graphs=3243 valid=0
+r=3 n=9 e=12 graphs=5990 valid=3
+r=4 n=11 e=13 graphs=75318 valid=0
+r=4 n=11 e=14 graphs=192723 valid=23
+r=5 n=13 e=14 graphs=515475 valid=0
+r=5 n=13 e=15 graphs=1710351 valid=22

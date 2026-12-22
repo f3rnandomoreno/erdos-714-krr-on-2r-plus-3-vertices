@@ -1,0 +1,15 @@
+Lema P k=3: fallos=13
+Lema P k=4: fallos=0
+Lema P k=5: fallos=0
+Lema P k=6: fallos=0
+Lema P k=7: fallos=0
+Lema P k=8: fallos=0
+Lema P k=9: fallos=0
+Lema P k=10: fallos=0
+Lema P k=11: fallos=0
+Lema P k=12: fallos=0
+perdidas k=4 c=0: repartos=1 perdida max=1 (cota c+1=1)
+perdidas k=4 c=1: repartos=108 perdida max=2 (cota c+1=2)
+perdidas k=4 c=2: repartos=3396 perdida max=3 (cota c+1=3)
+perdidas k=4 c=3: repartos=49852 perdida max=4 (cota c+1=4)
+perdidas k=5 c=1: repartos=342 perdida max=2 (cota c+1=2)

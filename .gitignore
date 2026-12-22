@@ -1,0 +1,7 @@
+/code/m2r3
+/code/directo
+/code/lema5p
+/referee/arb_check
+*.o
+.DS_Store
+__pycache__/

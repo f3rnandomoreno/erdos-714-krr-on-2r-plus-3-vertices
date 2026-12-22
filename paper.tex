@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\st}{\operatorname{star}}
+
+\title{The Tur\'an number of $K_{r,r}$ on $2r+3$ vertices:\\ exact values for $r\le 8$ and a general bound}
+\author{Fernando Moreno Ruiz}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the largest number of edges $\ex(2r+3;K_{r,r})$ of a graph on
+$2r+3$ vertices with no $K_{r,r}$. This is the case after $n=2r+2$, which was
+settled in a companion paper. For every $r\ge 3$ we prove, by an explicit
+construction (a subdivided prism plus isolated vertices, in the complement),
+that
+\[
+\ex(2r+3;K_{r,r})\ \ge\ \binom{2r+3}{2}-r-4-\bigl\lceil 2\sqrt{r+3}\,\bigr\rceil .
+\]
+An exhaustive computer search shows that equality holds for $3\le r\le 7$,
+and an independent computation by a referee extends this to $r=8$. For $r=2$
+the value is the classical $\ex(7;C_4)=9$, one less than the formula gives. We
+conjecture equality for every $r\ge 3$ and explain which step of the lower
+bound is missing. Like the companion paper, this is a finite-$n$ result and
+says nothing about the asymptotic question of Erd\H{o}s Problem~\#714.
+\end{abstract}
+
+\section{Introduction}
+
+Erd\H{o}s Problem \#714 concerns the order of magnitude of $\ex(n;K_{r,r})$
+as $n\to\infty$. Here, as in the companion paper \cite{M}, we look at a
+different, finite regime: $n$ just above $2r$. Trivially
+$\ex(n;K_{r,r})=\binom n2$ for $n\le 2r-1$. A working report on Problem
+\#714 \cite{W} gives
+\[
+\ex(2r;K_{r,r})=\binom{2r}{2}-r,\qquad
+\ex(2r+1;K_{r,r})=\binom{2r+1}{2}-(r+2)
+\]
+(we quote these values as stated in \cite{M}). The companion paper
+\cite{M} proves, for every $r\ge2$,
+\[
+\ex(2r+2;K_{r,r})=\binom{2r+2}{2}-r-2-\varphi(r),
+\]
+where $\varphi(r)=\min\{s\ge 4:\lfloor 3s^2/4\rfloor-s\ge r+2\}=2\sqrt{r/3}+O(1)$.
+This note treats the next case, $n=2r+3$.
+
+\paragraph{Complementary formulation.} Let $n=2r+3$, let $G$ be a graph on
+a set $V$ of $n$ vertices and let $H=\overline G$. Then $G$ contains $K_{r,r}$ if
+and only if there are disjoint sets $A,B\subseteq V$ with $|A|=|B|=r$ and no edge
+of $H$ between $A$ and $B$. We call such $(A,B)$ a \emph{bad pair} and call
+$H$ \emph{valid} if it has no bad pair. Let $m'(r)$ be the minimum number
+of edges of a valid graph on $2r+3$ vertices. Then
+\[
+\ex(2r+3;K_{r,r})=\binom{2r+3}{2}-m'(r).
+\]
+Throughout,
+\[
+\psi(r)=\min\Bigl\{s\ge 1:\Bigl\lfloor\tfrac{s^2}{4}\Bigr\rfloor\ge r+3\Bigr\}
+=\bigl\lceil 2\sqrt{r+3}\,\bigr\rceil
+\]
+(the equality is Lemma~\ref{lem:psi}).
+
+\begin{theorem}[computation]\label{thm:values}
+For $2\le r\le 8$,
+\[
+m'(r)=12,\,12,\,14,\,15,\,16,\,18,\,19,\qquad\text{that is,}\qquad
+\ex(2r+3;K_{r,r})=9,\,24,\,41,\,63,\,89,\,118,\,152 .
+\]
+For $2\le r\le 7$ the number of valid graphs with $m'(r)$ edges, up to
+isomorphism, is $5,3,23,22,5,645$. The case $r=8$ was computed by the
+independent referee only (Section~\ref{sec:computation}).
+\end{theorem}
+
+\begin{theorem}[upper bound]\label{thm:upper}
+For every $r\ge 3$, $m'(r)\le r+4+\psi(r)$. Equivalently,
+\[
+\ex(2r+3;K_{r,r})\ \ge\ \binom{2r+3}{2}-r-4-\bigl\lceil 2\sqrt{r+3}\,\bigr\rceil .
+\]
+\end{theorem}
+
+\begin{conjecture}\label{conj:main}
+For every $r\ge 3$, $m'(r)=r+4+\psi(r)$.
+\end{conjecture}
+
+By Theorem~\ref{thm:values}, Conjecture~\ref{conj:main} holds for
+$3\le r\le 8$. For $r=2$ the formula gives $11$, whereas $m'(2)=12$; the
+construction of Theorem~\ref{thm:upper} needs $r\ge 3$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{c|cccccccccccc}
+$r$ & 2&3&4&5&6&7&8&9&10&11&12&13\\ \hline
+$\psi(r)$ & 5&5&6&6&6&7&7&7&8&8&8&8\\
+$r+4+\psi(r)$ & 11&12&14&15&16&18&19&20&22&23&24&25\\
+$m'(r)$ & 12&12&14&15&16&18&19&?&?&?&?&?\\
+$\binom{2r+3}2-r-4-\psi(r)$ & 10&24&41&63&89&118&152&190&231&277&327&381
+\end{tabular}
+\caption{The first values. Columns $r\le 8$ are Theorem~\ref{thm:values};
+for $r\ge 9$ only the inequality $m'(r)\le r+4+\psi(r)$ is proved.}
+\label{tab:values}
+\end{table}
+
+\paragraph{Comparison with $n=2r+2$.} For $n=2r+2$ the minimum is
+$r+2+2\sqrt{r/3}+O(1)$, here it is at most $r+4+2\sqrt{r+3}+O(1)$. In both
+cases the constructions are subdivided cubic graphs plus isolated vertices.
+The difference comes from the number of deleted vertices. With two deletions
+(as for $n=2r+2$) one can only cut out the interior of a single thread, so
+long threads are cheap. With three deletions one can delete the three
+neighbours of a branch vertex and cut off its whole star, so the threads
+must be shorter (Proposition~\ref{prop:loss} and Section~\ref{sec:lower}).
+
+\paragraph{Related work.} The bipartite Zarankiewicz problem gives a lower
+bound for $m'(r)$. The adjacency matrix of $G$ has zero diagonal, so an
+$r\times r$ all-ones submatrix has disjoint row and column sets and is a
+$K_{r,r}$ in $G$; hence $2\ex(n;K_{r,r})\le z(n,n;r,r)$.
+\begin{itemize}
+\item For $n=2r+3$ and $r\ge4$, Lemma~3.1 of Balbuena, Garc\'{\i}a-V\'azquez,
+Marcote and Valenzuela \cite{BGMV08} gives $z(n,n;r,r)\le n^2-(3r+10)$, which
+only yields $m'(r)\ge\lceil (r+7)/2\rceil$. Their Theorem~2.1 does not apply
+to $m=n=2r+3$, $s=t=r$.
+\item The earlier paper of the same authors \cite{BGMV07} determines
+$z(m,n;s,t)$ when $\max\{m,n\}\le s+t-1$ (as quoted in
+\cite[eq.~(3)]{BGMV08}); our case has $n=2r+3>2r-1$. A search-engine
+excerpt, which we could not check because we could not open the paper,
+attributes to \cite{BGMV07} also the value $z(m,n;t,t)=mn-(2m+n-3t+1)$ for
+$2t<n\le 3t-1$ and $m\ge n$. For $m=n=2r+3$ and $t=r\ge4$ this is again
+$n^2-(3r+10)$, so it would also give only $m'(r)\ge\lceil (r+7)/2\rceil$.
+\item Griggs and Ho \cite{GH} study the half-half case ($2a\times 2b$
+matrices with no $a\times b$ all-ones submatrix), which does not contain our
+odd, symmetric case.
+\item Collins, Riasanovsky, Wallace and Radziszowski \cite{CRWR} tabulate bounds on
+$z(n;s)=z(n,n;s,s)$ for $n\le18$. Their Table~4 gives $z(9;3)=49$, so
+$\ex(9;K_{3,3})\le24$; with the construction this already settles $r=3$.
+For $r=4,5,6$ their Tables~5--7 give $z(11;4)\le86$, $z(13;5)\le132$ and
+$z(15;6)\le184$, hence only $\ex(2r+3;K_{r,r})\le43,66,92$, against the true
+values $41,63,89$.
+\item For $r=2$, Theorem~\ref{thm:values} gives the classical value
+$\ex(7;C_4)=9$ with $5$ extremal graphs, in agreement with McKay's tables
+\cite{McK}.
+\end{itemize}
+We found no earlier determination of $\ex(2r+3;K_{r,r})$ for $r\ge4$, and
+the sequences $9,24,41,63,89,118$ and $24,41,63,89,118$ are not in the OEIS.
+Our search was limited, however: web searches only, with no access to
+MathSciNet or zbMATH.
+
+\section{Preliminaries}\label{sec:prelim}
+
+For a graph $X$ we write $|X|$ for its number of vertices. A valid graph
+$H$ is written $H=F+tK_1$, where $F$ has no isolated vertices and $f=|F|$.
+
+\begin{lemma}\label{lem:psi}
+For every integer $N\ge1$, $\min\{s\ge 1:\lfloor s^2/4\rfloor\ge N\}=\lceil 2\sqrt N\,\rceil$.
+Moreover, for integers $x,y\ge 0$ with $x+y=s$ we have $xy\le\lfloor s^2/4\rfloor$,
+with equality for $x=\lfloor s/2\rfloor$, $y=\lceil s/2\rceil$.
+\end{lemma}
+
+\begin{proof}
+If $s$ is even, $\lfloor s^2/4\rfloor\ge N$ means $s^2\ge 4N$. If $s$ is odd,
+$\lfloor s^2/4\rfloor=(s^2-1)/4\ge N$ means $s^2\ge 4N+1$, which is
+equivalent to $s^2\ge 4N$ because $s^2\ne 4N$. In both cases the condition is
+$s\ge 2\sqrt N$. The second statement is $xy=(s^2-(x-y)^2)/4$.
+\end{proof}
+
+\begin{lemma}[criterion]\label{lem:criterion}
+$H$ is valid if and only if, for every $D\subseteq V$ with $|D|=3$, no union
+of components of $H-D$ has exactly $r$ vertices.
+\end{lemma}
+
+\begin{proof}
+If $(A,B)$ is a bad pair, put $D=V\setminus(A\cup B)$. Then $|D|=3$, and since there
+is no edge between $A$ and $B$, $A$ is a union of components of $H-D$.
+Conversely, if $S$ is a union of components of $H-D$ with $|S|=r$, then $S$
+and $V\setminus(D\cup S)$ form a bad pair.
+\end{proof}
+
+\begin{lemma}[monotonicity]\label{lem:mono}
+If $H$ is valid, so is every graph obtained from $H$ by adding edges.
+\end{lemma}
+
+\begin{proof}
+A bad pair of the larger graph is a bad pair of $H$.
+\end{proof}
+
+\begin{lemma}[giant component]\label{lem:giant}
+If, for every $D\subseteq V$ with $|D|=3$, the graph $H-D$ has a component
+with at least $r+1$ vertices, then $H$ is valid.
+\end{lemma}
+
+\begin{proof}
+If $(A,B)$ were a bad pair, every component of $H-D$ with
+$D=V\setminus(A\cup B)$ would lie inside $A$ or inside $B$, so it would have
+at most $r$ vertices.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+\subsection{The prism lemma}
+
+For $k\ge3$ let $K=C_k\,\square\,K_2$ be the prism, with vertices
+$a_i,b_i$ ($i\in\mathbb Z_k$) and edges $a_ia_{i+1}$, $b_ib_{i+1}$,
+$a_ib_i$. It is cubic. We call $A=\{a_i\}$ and $B=\{b_i\}$ its two
+$k$-cycles and the edges $a_ib_i$ its rungs. For $k\ge4$ it has no
+triangles.
+
+\begin{lemma}[prism lemma]\label{lem:prism}
+Let $k\ge4$, $X\subseteq V(K)$ and $Y\subseteq E(K)$ with $|X|+|Y|\le3$. Then
+some component of $K-X-Y$ contains all vertices of $V(K)\setminus X$ except
+at most one.
+\end{lemma}
+
+\begin{proof}
+Suppose not. Then $V(K)\setminus X$ splits into two sets $S,T$ with
+$|S|,|T|\ge2$ and every edge of $K$ between $S$ and $T$ in $Y$. (If the
+components of $K-X-Y$ outside a largest one have at least $2$ vertices in
+total, take them as $S$ and the rest as $T$; if all components are single
+vertices, split the at least $2k-3\ge5$ vertices into two groups of size
+at least $2$.)
+
+\emph{Step 1: $Y=\emptyset$.} Here $X$ separates $S$ from $T$ in $K$.
+If a $k$-cycle meets both $S$ and $T$, it contains at least two vertices of $X$,
+because deleting one vertex of a cycle leaves a path. As $|X|\le3$, some
+cycle, say $A$, misses $S$ or misses $T$; by symmetry let $A\cap T=\emptyset$.
+Then $T\subseteq B$. For each $b_i\in T$ the vertex $a_i$ is not in $T$, and it
+is not in $S$ because the rung $a_ib_i$ would join $S$ and $T$. So $a_i\in X$, and
+$|X\cap A|\ge|T|\ge2$. Now $B$ meets $T$. If $B$ also meets $S$, then
+$|X\cap B|\ge2$ and $|X|\ge4$. Otherwise $S\subseteq A$, and the same argument
+gives $b_i\in X$ for every $a_i\in S$, so again $|X|\ge|T|+|S|\ge4$. This
+contradicts $|X|\le 3$.
+
+\emph{Step 2: $X=\emptyset$.} Then $S\cup T=V(K)$ and at most $3$ edges
+join $S$ and $T$. If both cycles meet both $S$ and $T$, each contributes at
+least two such edges. Otherwise, say $A\subseteq S$; then $T\subseteq B$ and each
+vertex of $T$ contributes its rung. If $T=B$ there are $k\ge4$ rungs;
+otherwise $B$ meets $S$ too and there are at least $|T|+2\ge4$ edges. In all
+cases at least $4$ edges join $S$ and $T$, a contradiction.
+
+\emph{Step 3: general case.} By Step 2 we may assume $X\ne\emptyset$, and we
+may assume $|S|\le|T|$. Let $X'$ consist of $X$ and the end in $T$ of each edge of $Y$
+that joins $S$ to $T$. Then $|X'|\le3$, and in $K-X'$ the set $S$ is separated from
+$T'=T\setminus X'$. If $|T'|\ge2$ this contradicts Step 1. If
+$|T'|\le1$, then $|T|\le|Y|+1$, and
+$2k-|X|=|S|+|T|\le2|T|\le2|Y|+2$. Hence
+$2k\le|X|+2|Y|+2\le 2(|X|+|Y|)-|X|+2\le 7$, which contradicts $k\ge4$.
+\end{proof}
+
+The bound $k\ge4$ is needed: in the triangular prism, deleting $a_0$, $b_1$
+and the edge $a_2b_2$ leaves the two components $\{a_1,a_2\}$ and
+$\{b_0,b_2\}$.
+
+\subsection{The construction}
+
+Fix $r\ge3$ and let $s=\psi(r)$. Put $x=\lfloor s/2\rfloor$ and
+$y=\lceil s/2\rceil$, except that for $r=3$ we put $(x,y)=(3,2)$. Then:
+\begin{itemize}
+\item $xy\ge r+3$: by Lemma~\ref{lem:psi}, $xy=\lfloor s^2/4\rfloor\ge r+3$
+(and $3\cdot2=6$ for $r=3$);
+\item $x\ge3$: $\psi(r)\ge6$ for $r\ge4$;
+\item $2\le y\le r$: $y\le\sqrt{r+3}+1\le r$ for $r\ge4$;
+\item $I:=r+1+y-2x\ge0$: for $r\ge4$ we have $y\ge x$, so $2x-y\le x\le r+1$, and
+for $r=3$ we have $I=0$. Also $I\le(x+1)(y-2)$, which is equivalent to $xy\ge r+3$.
+\end{itemize}
+Let $k=x+1\ge4$ and let $K$ be the prism $C_k\,\square\,K_2$, with $2k$
+vertices and $3k$ edges. It has the Hamiltonian cycle
+$a_0a_1\cdots a_{k-1}b_{k-1}b_{k-2}\cdots b_0a_0$ of even length $2k$.
+Its edges alternate between two perfect matchings $M_1,M_2$, and the remaining $k$
+edges form a third perfect matching $M_3$.
+
+Write down the list $M_1,M_2,M_3,M_1,M_2,M_3,\dots$ (each matching in full,
+in a fixed order), and let $c(e)$ be the number of times the edge $e$ occurs
+among the first $I$ entries. Let $F$ be the graph obtained from $K$ by
+replacing each edge $e=uv$ by a path $P_e$ from $u$ to $v$ with $c(e)$
+interior vertices; we call $P_e$ a \emph{thread}. The vertices of $K$ are the
+\emph{branch vertices} of $F$. Let $\st(v)=\sum_{e\ni v}c(e)$ be the number of
+interior thread vertices on the three threads at a branch vertex $v$. Each full matching in
+the list adds $1$ to every star. With $I=q k+\rho$, $0\le\rho<k$, every star is
+at most $q+[\rho>0]$. Since $I\le k(y-2)$, either $q\le y-3$, or $q=y-2$ and
+$\rho=0$. In both cases
+\[
+\st(v)\le y-2\qquad\text{for every branch vertex }v.
+\]
+Moreover
+\[
+f=|F|=2k+I=r+3+y,\qquad e(F)=3k+I=r+4+x+y=r+4+\psi(r).
+\]
+Let $H=F+tK_1$ with $t=2r+3-f=r-y\ge0$ isolated vertices.
+
+\begin{proposition}[loss bound]\label{prop:loss}
+For every $D\subseteq V(F)$ with $|D|=3$, the graph $F-D$ has a component with
+at least $f-3-(y-1)=r+1$ vertices.
+\end{proposition}
+
+\begin{proof}
+Let $X=D\cap V(K)$. For each edge $e$ of $K$ let $d_e$ be the number of interior
+vertices of $P_e$ in $D$, and let $Y=\{e:d_e\ge1\}$. Then
+$|X|+\sum_e d_e=3$, so $|X|+|Y|\le3$. By Lemma~\ref{lem:prism} there is a
+component $M$ of $K-X-Y$ that contains all branch vertices outside $X$ except
+possibly one, $v_0$. If $v_0$ exists, it is an isolated vertex of
+$K-X-Y$, so each of its three edges lies in $Y$ or ends in $X$. Put
+$Z=X\cup\{v_0\}$, or $Z=X$ if there is no $v_0$.
+
+The branch vertices of $M$ lie in one component $\Gamma$ of $F-D$, since for
+every edge $e$ of $K-X-Y$ the thread $P_e$ is untouched by $D$. A vertex of
+$F-D$ outside $\Gamma$ is \emph{lost}. Let $L$ be the number of lost vertices;
+we show $L\le y-1$.
+
+The vertex $v_0$, if it exists, is lost. Consider a thread $P_e$, $e=uv$. The
+$d_e$ deleted interior vertices split the remaining interior of $P_e$ into
+$d_e+1$ segments (possibly empty). These are an end segment next to $u$, an
+end segment next to $v$, and $d_e-1$ middle segments; for $d_e=0$ there is a
+single segment, next to both ends. An end segment next to a branch vertex of
+$M$ lies in $\Gamma$, and middle segments are lost. Let $\lambda(e)$ be the
+number of lost interior vertices of $P_e$. Then:
+\begin{itemize}
+\item[(a)] $\lambda(e)=0$ if $d_e=0$ and $e$ has an end in $M$;
+\item[(b)] $\lambda(e)=0$ if $d_e=1$ and both ends of $e$ lie in $M$;
+\item[(c)] $\lambda(e)\le c(e)-d_e$ in all other cases.
+\end{itemize}
+If $d_e=0$ and neither end of $e$ is in $M$, both ends lie in $Z$, and at most
+one of them is $v_0$. So
+$L=[v_0\text{ exists}]+\sum_e\lambda(e)$, where only threads of type (c) contribute,
+namely:
+\begin{itemize}
+\item threads with $d_e=0$ and both ends in $Z$;
+\item threads with $d_e\ge1$ and an end in $Z$;
+\item threads with $d_e\ge2$.
+\end{itemize}
+Recall that $K$ has no triangles.
+
+\emph{Case A: $v_0$ exists.} Let $\alpha$ be the number of edges at $v_0$ that end in $X$,
+and $\beta$ the number of edges at $v_0$ that lie in $Y$ and do not end in $X$.
+Then $\alpha+\beta=3$, $\alpha\le|X|$ and $\beta\le|Y|$. Since $|X|+|Y|\le3$,
+we get $X\subseteq N_K(v_0)$, every edge of $Y$ is an edge at $v_0$ with its other
+end outside $X$, and $\sum_e d_e=3-|X|=|Y|$, so $d_e=1$ for every $e\in Y$.
+As $X\subseteq N_K(v_0)$ and $K$ has no triangles, no edge of $K$ joins two
+vertices of $X$. So the contributing threads are exactly the three threads at
+$v_0$, and
+\[
+L\le 1+\sum_{e\ni v_0}c(e)-|Y|\le 1+\st(v_0)\le y-1 .
+\]
+
+\emph{Case B: no $v_0$.} Then $Z=X$.
+\begin{itemize}
+\item[B3.] $|X|=3$, $Y=\emptyset$. Only threads with both ends in $X$
+contribute. Since $K$ has no triangles, $K[X]$ has at most two edges, and if
+it has two they share a vertex $u\in X$. So $L\le\st(u)\le y-2$.
+\item[B2.] $|X|=2$, say $X=\{u,w\}$, and $Y=\{e_1\}$ with $d_{e_1}=1$. The
+possible contributions are $c(uw)$ (if $uw\in E(K)$ and $uw\ne e_1$) and
+$c(e_1)-1$ (if $e_1$ meets $X$). If $e_1=uw$, then $L\le c(uw)-1$. If both terms
+occur with $e_1\ne uw$, the edges $uw$ and $e_1$ share a vertex of $X$, say
+$u$, and $L\le c(uw)+c(e_1)-1\le\st(u)-1$. Otherwise at most one term occurs.
+In all cases $L\le y-2$.
+\item[B1.] $|X|=1$, say $X=\{u\}$, and $\sum_e d_e=2$. Either $Y=\{e_1\}$ with
+$d_{e_1}=2$, and $L\le c(e_1)-2$; or $Y=\{e_1,e_2\}$ with
+$d_{e_1}=d_{e_2}=1$, and only the threads of $Y$ at $u$ contribute, so
+$L\le\st(u)-1$.
+\item[B0.] $X=\emptyset$ and $\sum_e d_e=3$. Only a thread with $d_e\ge2$
+contributes, and there is at most one, so $L\le c(e)-2$.
+\end{itemize}
+In every case $L\le y-1$. Hence $|\Gamma|=f-3-L\ge f-3-(y-1)=r+1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Let $D\subseteq V(H)$ with $|D|=3$, and extend $D\cap V(F)$ to a $3$-set
+$D''\subseteq V(F)$ (possible because $f\ge 8$). By
+Proposition~\ref{prop:loss}, $F-D''$ has a component with at least $r+1$
+vertices. It lies inside a component of $H-D$, because $D\cap V(F)\subseteq D''$. By
+Lemma~\ref{lem:giant}, $H$ is valid. It has $e(F)=r+4+\psi(r)$ edges.
+\end{proof}
+
+\begin{remark}
+Deleting the three neighbours in $K$ of a branch vertex $v$ loses exactly
+$1+\st(v)$ vertices, which is $y-1$ when $\st(v)=y-2$; so the bound of
+Proposition~\ref{prop:loss} cannot be improved in general. For $r=3$ the
+construction is the cube $Q_3$ plus one isolated vertex.
+\end{remark}
+
+\paragraph{Computer checks of the construction.} \texttt{code/construccion.py}
+builds exactly the graph described above, checks the assertions
+($x\ge3$, $2\le y\le r$, $0\le I\le(x+1)(y-2)$, every star $\le y-2$,
+$f=r+3+y$, $e=r+4+\psi(r)$), and tests validity with the exact criterion of
+Lemma~\ref{lem:criterion} over all $3$-sets.
+\begin{itemize}
+\item For every $3\le r\le100$ the graph is valid, and the smallest giant
+component over $3$-sets $D\subseteq V(F)$ is exactly $r+1$.
+\item For $3\le r\le14$ the same graphs pass the checker \texttt{m2r3}, and
+for $3\le r\le10$ the direct checker \texttt{directo} (Section~\ref{sec:computation}).
+\end{itemize}
+The referee's own implementation (\texttt{referee/}) confirms validity for
+$3\le r\le77$, and for random admissible subdivisions with $r\le30$. It also
+shows that deleting any edge of the construction destroys validity for
+$r\le25$, and checks Lemma~\ref{lem:prism} by brute force for
+$4\le k\le12$; the lemma fails for $k=3$. Finally, it checks the loss bound
+over all subdivisions with every star at most $c$, for
+$(k,c)\in\{(4,0),(4,1),(4,2),(4,3),(5,1)\}$; the largest loss is exactly $c+1$.
+
+\section{Exhaustive computation for \texorpdfstring{$r\le 8$}{r <= 8}}\label{sec:computation}
+
+By Lemma~\ref{lem:mono}, $m'(r)\ge e$ as soon as no valid graph has $e-1$ edges.
+Write $H=F+tK_1$. Then $t\le r-1$, because $r$ isolated vertices together with any
+$r$ other vertices form a bad pair; so $r+4\le f\le\min(2r+3,2e)$.
+
+For each $2\le r\le7$ and $e\in\{m'(r)-1,m'(r)\}$ we generated, with
+\texttt{geng} from nauty \cite{MP}, all graphs $F$ with $r+4\le f\le\min(2r+3,2e)$
+vertices, exactly $e$ edges and minimum degree at least $1$. Every graph was
+passed through two different programs:
+\begin{itemize}
+\item \texttt{m2r3.cpp}, which implements Lemma~\ref{lem:criterion}: for every
+$3$-set $D$, a bitset subset-sum over the component orders of $H-D$;
+\item \texttt{directo.c}, which uses no components: for every $r$-set $A$ it
+checks that fewer than $r$ vertices outside $A$ have no neighbour in $A$.
+\end{itemize}
+The two programs agree on every pair $(e,f)$; the script \texttt{busca.sh}
+reports any disagreement, and there was none. The results are in
+Table~\ref{tab:exh}. The run for $r=7$ takes about $14$ minutes on a
+laptop.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{c|rr|rr}
+& \multicolumn{2}{c|}{this paper ($f\ge r+4$, $\delta(F)\ge1$)} & \multicolumn{2}{c}{referee (all graphs, $n=2r+3$)}\\
+$r$ & $e=m'-1$ & $e=m'$ (valid) & $e=m'-1$ & $e=m'$ (valid)\\ \hline
+2 & 148 & 131 (5) & 148 & 131 (5)\\
+3 & 3\,243 & 5\,990 (3) & 3\,252 & 5\,995 (3)\\
+4 & 75\,318 & 192\,723 (23) & 75\,415 & 192\,788 (23)\\
+5 & 515\,475 & 1\,710\,351 (22) & 517\,121 & 1\,711\,908 (22)\\
+6 & 2\,610\,487 & 10\,148\,673 (5) & 2\,632\,420 & 10\,176\,660 (5)\\
+7 & 50\,016\,247 & 216\,915\,760 (645) & 50\,411\,413 & 217\,511\,951 (645)\\
+8 & -- & -- & 236\,007\,973 & not run
+\end{tabular}
+\caption{Exhaustive search: numbers of graphs examined. In every row no
+graph with $m'(r)-1$ edges is valid. The numbers in parentheses are the valid
+graphs with $m'(r)$ edges, up to isomorphism.}
+\label{tab:exh}
+\end{table}
+
+The independent referee (Section~\ref{sec:how}) wrote its own checker
+before reading ours. It accepts $H$ when $|N_H[A]|\ge r+4$ for every $r$-set $A$,
+and searches over $r$-sets with pruning. It ran \texttt{geng} on all graphs
+with exactly $2r+3$ vertices, with no reduction.
+\begin{itemize}
+\item For $r\le7$ it found the counts of Table~\ref{tab:exh}. Comparing
+canonical forms (nauty's \texttt{labelg}), its sets of extremal graphs are
+identical to ours.
+\item For $r=8$, none of the $236\,007\,973$ graphs with $19$ vertices and $18$
+edges is valid, so $m'(8)\ge19$. The construction of Theorem~\ref{thm:upper}
+has $8+4+\psi(8)=19$ edges.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:values}]
+For $2\le r\le7$ the search gives no valid graph with $m'(r)-1$ edges and
+lists the valid graphs with $m'(r)$ edges. For $r=8$ the lower bound is the
+referee's search and the upper bound is Theorem~\ref{thm:upper}.
+\end{proof}
+
+For $r=2$ we have $\ex(7;C_4)=9$, the classical value. The referee also
+checked directly on the complements that exactly $5$ of the graphs with $7$
+vertices and $9$ edges contain no $C_4$, and that every graph with $10$
+edges contains one.
+
+\section{Structure of the extremal graphs (computation)}\label{sec:structure}
+
+For $r\le7$ the valid graphs with $m'(r)$ edges are summarized by the
+script \texttt{structure.py}, whose output is in \texttt{logs/}. In every case $H$ is one
+nontrivial connected graph $F$ plus isolated vertices; the referee confirmed
+this. For $r\ge3$, the branch vertices of the $2$-core of $F$ have degree
+$3$, occasionally $4$, and $F$ may have pendant trees (up to $4$ leaves for
+$r=7$). There are two families.
+\begin{itemize}
+\item \emph{Giant.} Every $3$-set $D\subseteq V(F)$ leaves a component with at
+least $r+1$ vertices, as in Proposition~\ref{prop:loss}. This family includes
+the construction, and accounts for all $5$ extremal graphs for $r=6$ and
+$619$ of the $645$ for $r=7$.
+\item \emph{No giant.} Here $\mu=4$ and the $2$-core is a subdivided $K_{3,3}$ or
+prism on $6$ branch vertices. Some $3$-set $D$ leaves no component of order
+$r+1$, but the component orders still avoid the subset sum $r$. For example,
+for $r=5$ the graph \texttt{K??E@\_KiAoK\_} is $K_{3,3}$ with a perfect matching
+subdivided twice, plus one isolated vertex. Deleting one side of the $K_{3,3}$
+leaves components of orders $3,3,3,1$, and $5$ is not a subset sum. This family
+occurs for $r=3,4,5,7$ ($26$ graphs for $r=7$) and not for $r=6$.
+\end{itemize}
+For $r=2$ the extremal graphs are the complements of the five $C_4$-free graphs
+with $9$ edges; their $2$-cores have branch vertices of degrees $3$ and $4$.
+
+\section{Towards the lower bound}\label{sec:lower}
+
+Several tools of the companion paper \cite{M} carry over to $n=2r+3$. These
+are the criterion (Lemma~\ref{lem:criterion}), monotonicity
+(Lemma~\ref{lem:mono}), and the greedy-prefix lemma of \cite{M} on multisets
+of total $2r$, which does not depend on the number of deleted vertices. The
+shrinking lemma becomes the following.
+
+\begin{lemma}[shrinking]\label{lem:shrink}
+Let $H$ be a graph on $2r+3$ vertices. If some union $S$ of components of $H$
+satisfies $r\le|S|\le r+3$, then $H$ is not valid. In particular no component
+of a valid graph has between $r$ and $r+3$ vertices.
+\end{lemma}
+
+\begin{proof}
+Let $j=|S|-r$. Delete $j$ vertices of $S$ and $3-j$ vertices outside $S$;
+there are $r+3-j\ge3-j$ vertices outside $S$. What is left of $S$ is a union of
+components of $H-D$ with exactly $r$ vertices, contradicting
+Lemma~\ref{lem:criterion}.
+\end{proof}
+
+For connected $F$ with cyclomatic number $\mu=e(F)-|F|+1$, let $\ell(F)$ be
+the least $\ell$ such that every $3$-set $D\subseteq V(F)$ leaves a
+component with at least $|F|-3-\ell$ vertices.
+
+\begin{conjecture}[robust components]\label{conj:robust}
+For every connected graph $F$,
+\[
+|F|\le\max\bigl(2\ell(F)+4,\ (\mu-1)(\ell(F)+1)\bigr).
+\]
+\end{conjecture}
+
+The construction of Section~\ref{sec:upper} shows that the second term is
+attained. The program \texttt{lema5p.c} records, for every pair $(\mu,\ell)$,
+the largest $|F|$ found. It was run on all connected graphs with at most $9$
+vertices, on those with $10$ vertices and at most $16$ edges, and on those
+with $11$ vertices and at most $15$ edges, $1\,154\,714$ graphs in all. There
+is no violation (\texttt{logs/lemma5.log}). The bound is attained, for
+example, by the cube ($\mu=5$, $\ell=1$, $|F|=8$), by cubic graphs on $10$
+vertices ($\mu=6$, $\ell=1$), and for $\mu=2,3$ with $\ell=3$, $|F|=10$. For
+larger $|F|$ the evidence is thin.
+
+A heuristic reason for the conjecture, when the $2$-core is cubic, is the
+following. Let $v$ be a branch vertex. Delete the three branch vertices
+adjacent to it along its threads. If the large component does not lie in what
+is cut off, then $v$, the interiors of its three threads, and the trees hanging
+at $v$ and at its three neighbours are lost, so they number at most $\ell$.
+Summing over all branch vertices gives
+$|F|\le\tfrac12(\#\text{branch vertices})(\ell+1)=(\mu-1)(\ell+1)$. A proof would
+have to deal with the large component lying inside a star, with vertices of
+degree at least $4$, and with loops and parallel threads.
+
+\begin{proposition}[conditional]\label{prop:conditional}
+Assume Conjecture~\ref{conj:robust}. Let $H$ be a valid graph on $2r+3$
+vertices with a component $F_1$ such that $|F_1|\ge r+4$ and, for every
+$3$-set $D\subseteq V(F_1)$, the graph $F_1-D$ has a component with at least $r+1$
+vertices. Then $e(H)\ge r+4+\psi(r)$.
+\end{proposition}
+
+\begin{proof}
+Let $a=|F_1|$ and $\ell=a-r-4\ge0$. Then $\ell(F_1)\le\ell$, and $\ell\le r-1$
+because $a\le2r+3$. Since $a=r+4+\ell>2\ell+4$, the conjecture gives
+$r+4+\ell\le(\mu-1)(\ell+1)$, that is, $(\mu-2)(\ell+1)\ge r+3$. By
+Lemma~\ref{lem:psi}, $(\mu-2)+(\ell+1)\ge\psi(r)$. Hence
+$e(H)\ge e(F_1)=a-1+\mu=r+4+(\mu-2)+(\ell+1)\ge r+4+\psi(r)$.
+\end{proof}
+
+\paragraph{What is missing.} Two steps.
+\begin{enumerate}
+\item A proof of Conjecture~\ref{conj:robust}, or at least of its consequence
+in Proposition~\ref{prop:conditional}.
+\item The valid graphs with no component as in
+Proposition~\ref{prop:conditional}. By Lemma~\ref{lem:shrink}, either all
+components have at most $r-1$ vertices, or the largest one, $F_1$, has at
+least $r+4$ vertices but some $F_1-D$ has no component of order $r+1$. The
+no-giant family of Section~\ref{sec:structure} shows that the second case
+really attains the optimum for $r=3,4,5,7$, so it cannot be dismissed by a
+loose estimate.
+
+In \cite{M} the analogous cases were handled with the greedy-prefix lemma and
+linear edge counts. Transferred directly, those counts give lower bounds of
+roughly $3r/2$, namely $\lceil(3r+5)/2\rceil$ and $\lceil(3r+7)/2\rceil$ in the
+two main subcases. These exceed $r+4+\psi(r)$ only from about $r=24$ on. We
+have not written these cases out in full. Between the exhaustive range
+($r\le8$) and that threshold a sharper argument would be needed.
+\end{enumerate}
+
+\section{How this was produced}\label{sec:how}
+
+This work was produced with AI agents: Claude Opus 5.5 (Anthropic), running in Claude Code.
+\begin{itemize}
+\item One agent ran the exhaustive search for $r\le7$ with two checkers,
+found the construction and the proof of Theorem~\ref{thm:upper}, and wrote
+the programs.
+\item A second, independent agent acted as referee. It wrote its own checker
+before reading ours and repeated the search for $r\le7$ over all graphs on
+$2r+3$ vertices, with no reduction. It extended the search to $r=8$, checked
+the construction for $r\le77$, and checked Lemma~\ref{lem:prism} by brute
+force. It also re-derived the case analysis of
+Proposition~\ref{prop:loss}, which is written out here at its request, and
+pointed to the published versions of the references. It found no error in
+Theorems~\ref{thm:values} and~\ref{thm:upper}.
+\item A third agent, reading the note as a reviewer would, repeated the
+search for $r\le8$ with its own checker, re-derived
+Proposition~\ref{prop:loss}, and pointed to the Zarankiewicz tables of
+\cite{CRWR}, which already settle $r=3$.
+\end{itemize}
+The human author chose to publish the result and did not check the proofs or
+the computations by hand. The programs, the logs and the referee's code
+accompany this note.
+
+\begin{thebibliography}{9}
+\bibitem{BGMV07} C.~Balbuena, P.~Garc\'{\i}a-V\'azquez, X.~Marcote and
+J.~C. Valenzuela, New results on the Zarankiewicz problem, \emph{Discrete
+Math.} \textbf{307} (2007), 2322--2327.
+\bibitem{BGMV08} C.~Balbuena, P.~Garc\'{\i}a-V\'azquez, X.~Marcote and
+J.~C. Valenzuela, Extremal $K_{(s,t)}$-free bipartite graphs, \emph{Discrete
+Math. Theor. Comput. Sci.} \textbf{10}:3 (2008), 35--48.
+\bibitem{CRWR} A.~F. Collins, A.~W.~N. Riasanovsky, J.~C. Wallace and
+S.~P. Radziszowski, Zarankiewicz numbers and bipartite Ramsey numbers,
+arXiv:1604.01257 (2016).
+
+\bibitem{GH} J.~R. Griggs and C.-C. Ho, On the half-half case of the
+Zarankiewicz problem, \emph{Discrete Math.} \textbf{249} (2002), 95--104.
+\bibitem{McK} B.~D. McKay, Extremal graphs (data tables),
+\url{https://users.cecs.anu.edu.au/~bdm/data/extremal.html}.
+\bibitem{MP} B.~D. McKay and A.~Piperno, Practical graph isomorphism,
+{II}, \emph{J. Symbolic Comput.} \textbf{60} (2014), 94--112.
+\bibitem{M} F.~Moreno Ruiz, The extremal number of $K_{r,r}$ on $2r+2$
+vertices, preprint, December 2026.
+\bibitem{W} Erd\H{o}s Problem \#714: Tur\'an number of $K(r,r)$ --- working
+report, \emph{Erd\H{o}s Problem a Day},
+\url{https://erdosproblemaday.com/report/714}.
+\end{thebibliography}
+
+\end{document}
