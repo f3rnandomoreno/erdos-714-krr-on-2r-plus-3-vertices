@@ -43,7 +43,8 @@ if command -v "$GENG" >/dev/null 2>&1; then
   fi
   for r in $rs; do
     m=$(mval $r)
-    if cmp -s <(sort "out/valid_r${r}_e${m}.g6") <(sort "witnesses/valid_r${r}_e${m}.g6"); then
+    sort "out/valid_r${r}_e${m}.g6" > out/_a.txt; sort "witnesses/valid_r${r}_e${m}.g6" > out/_b.txt
+    if cmp -s out/_a.txt out/_b.txt; then
       echo "   r=$r: valid graphs at e=$m identical to witnesses/"; else echo "   r=$r: DIFFERENT from witnesses/"; fi
   done
 else
